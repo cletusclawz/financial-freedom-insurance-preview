@@ -1,0 +1,45 @@
+/* Living-photo hero: the cinemagraph dissolves into the page instead of sitting in a player box. */
+.group-hero .footage-note{display:none!important}
+.group-hero .freedom-film.beach-hero:after{display:none!important;content:none!important}
+.group-hero .film-wash{display:none!important}
+.group-hero .freedom-film.beach-hero{background:transparent!important}
+.group-hero .freedom-film video,.group-hero .film-poster{object-fit:cover!important;filter:none!important}
+
+/* Discreet motion switch: a small quiet dot, not a player control (kept for accessibility). */
+.group-hero .motion-toggle{all:unset;position:absolute;z-index:4;right:18px!important;bottom:16px!important;top:auto!important;left:auto!important;
+ width:30px;height:30px;border-radius:50%;font-size:0!important;line-height:0;cursor:pointer;display:grid!important;place-items:center;
+ background:rgba(250,247,241,.42);color:#142e3a;opacity:0;transition:opacity .2s,background .2s;box-sizing:border-box}
+.group-hero .motion-toggle:hover,.group-hero .motion-toggle:focus-visible{opacity:1;background:rgba(250,247,241,.9)}
+.group-hero .motion-toggle:focus-visible{outline:2px solid #142e3a;outline-offset:2px}
+.group-hero .motion-toggle::before{content:"";width:8px;height:10px;border-left:2.5px solid currentColor;border-right:2.5px solid currentColor;box-sizing:border-box}
+.group-hero .motion-toggle[aria-pressed="true"]::before{width:0;height:0;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent currentColor;margin-left:2px}
+
+/* Desktop: the scene fills the right side and fades into the ivory page on the left and top. */
+@media(min-width:1101px){
+ .hero.freedom-hero.group-hero{--lh:min(calc(100svh - 146px),56vw);height:var(--lh)!important;min-height:560px!important;aspect-ratio:auto!important;background:#faf7f1!important;position:relative;overflow:hidden}
+ .group-hero .freedom-film.beach-hero{position:absolute!important;inset:auto 0 0 auto!important;width:min(78vw,calc(var(--lh)*1.62))!important;height:100%!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,transparent 0%,#000 16%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 30%),linear-gradient(180deg,transparent 0%,#000 16%);mask-composite:intersect}
+ .group-hero .freedom-film video,.group-hero .film-poster{position:absolute;inset:0;width:100%!important;height:100%!important;object-position:42% 62%!important}
+ .hero.freedom-hero.group-hero .hero-copy{position:relative;z-index:3;padding:clamp(28px,5vh,56px) 0 0 7%!important;max-width:none;width:auto}
+ .group-hero h1{font-size:clamp(56px,5.2vw,92px)!important}
+ .group-hero .hero-description{max-width:330px!important}
+}
+
+/* Tablet and phone: copy first, then the scene bleeds edge to edge and fades up into the page. */
+@media(max-width:1100px){
+ .hero.freedom-hero.group-hero{height:auto!important;min-height:0!important;aspect-ratio:auto!important;display:flex!important;flex-direction:column;background:#faf7f1!important}
+ .hero.freedom-hero.group-hero .hero-copy{order:1;padding-bottom:6px!important}
+ .group-hero .freedom-film.beach-hero{order:2;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;margin:0!important;height:auto!important;aspect-ratio:16/10!important;border-radius:0!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 24%);mask-image:linear-gradient(180deg,transparent 0%,#000 24%)}
+ .group-hero .freedom-film video,.group-hero .film-poster{position:absolute;inset:0;width:100%!important;height:100%!important;object-position:50% 70%!important}
+ .group-hero .chapter-rail{display:none}
+}
+@media(max-width:760px){
+ .group-hero .freedom-film.beach-hero{aspect-ratio:16/10!important}
+ .group-hero .motion-toggle{right:10px!important;bottom:10px!important}
+}
+
+.group-hero:hover .motion-toggle{opacity:.6}
+.group-hero .motion-toggle:focus-visible,.group-hero .motion-toggle[aria-pressed="true"]{opacity:1!important}
+@media(hover:none){.group-hero .motion-toggle{opacity:.35}}
