@@ -43,3 +43,8 @@
 .group-hero:hover .motion-toggle{opacity:.6}
 .group-hero .motion-toggle:focus-visible,.group-hero .motion-toggle[aria-pressed="true"]{opacity:1!important}
 @media(hover:none){.group-hero .motion-toggle{opacity:.35}}
+
+.ambient-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+@media(min-width:1101px){.group-hero .ambient-fallback{object-position:72% 50%}}@media(max-width:1100px){.group-hero .ambient-fallback{object-position:78% 50%}}
+/* Dad 2026-12-10: the hero motion plays by itself even when the device asks for reduced motion; the dot still pauses it. */
+@media(prefers-reduced-motion:reduce){.freedom-film video,.life-scene>video{visibility:visible!important}.group-hero .motion-toggle,.life-scene .motion-toggle{display:grid!important}}
