@@ -1,5 +1,5 @@
 'use strict';
-/* Ambient motion: starts by itself, no clicking (Dad 2026-12-10).
+/* Ambient motion: built in, starts by itself, no buttons (Dad 2026-12-10).
    - plays on load, on canplay, when scrolled into view, when the tab returns, and on the first touch/scroll/key anywhere
    - if the browser refuses to play muted video (iPhone Low Power Mode etc.), the hero swaps to a same-footage animated image
    - the small dot still lets a visitor pause */
