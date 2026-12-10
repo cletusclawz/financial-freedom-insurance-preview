@@ -13,3 +13,5 @@
 @media(max-width:350px){.header .brand-lockup img{width:128px!important}}
 
 .signature-row img,.agent-card img{border-radius:50%;object-fit:cover}
+
+.team-row{margin-top:22px}
